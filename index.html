@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kho vật tư</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b3a8f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STEEL 87">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#fff;font-family:-apple-system,Arial,sans-serif;color:#374151}
+#land{max-width:420px;margin:0 auto;padding:36px 22px;text-align:center}
+#land img{width:128px;height:128px;border-radius:28px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+h1{color:#0b3a8f;margin:18px 0 6px;font-size:26px}
+p{line-height:1.5;margin:8px 0}
+.btn{display:block;background:#0b3a8f;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:15px;border-radius:14px;margin:22px 0 10px}
+.how{background:#eef3fb;border-radius:14px;padding:14px 16px;text-align:left;font-size:15px;margin-top:18px}
+.how b{color:#0b3a8f}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;display:none}
+</style>
+</head>
+<body>
+<div id="land">
+  <img src="icon-192.png" alt="Kho vật tư">
+  <h1>Kho vật tư</h1>
+  <p>Nhập – xuất – tồn vật tư</p>
+  <a class="btn" id="open" href="https://script.google.com/macros/s/AKfycbz6vPpzXipKMZuuI4_UnROHxQnavxEaJg6Wtccd7VTb4nJ0GOBtCJChGRpi9VhAteW_/exec">Mở ứng dụng</a>
+  <div class="how" id="how">
+    <p><b>Muốn có icon trên màn hình chính?</b></p>
+    <p id="ios">iPhone: bấm nút <b>Chia sẻ</b> (hình vuông có mũi tên) ở thanh dưới của Safari, chọn <b>Thêm vào MH chính</b>, rồi <b>Thêm</b>. Làm ngay trên trang này, sau đó mở app bằng icon vừa thêm.</p>
+    <p id="and" style="display:none">Android: bấm menu <b>ba chấm</b> của Chrome, chọn <b>Cài đặt ứng dụng</b> (hoặc <b>Thêm vào màn hình chính</b>).</p>
+  </div>
+</div>
+<iframe id="app" allow="camera; microphone; clipboard-read; clipboard-write; web-share; fullscreen" title="Kho vật tư"></iframe>
+<script>
+(function(){
+var APP='https://script.google.com/macros/s/AKfycbz6vPpzXipKMZuuI4_UnROHxQnavxEaJg6Wtccd7VTb4nJ0GOBtCJChGRpi9VhAteW_/exec';
+var ua=navigator.userAgent||'';
+var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var standalone=(window.navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+if(!isIOS){document.getElementById('ios').style.display='none';document.getElementById('and').style.display='block'}
+if(standalone){
+  // Mở từ icon trên màn hình chính
+  if(isIOS){ location.replace(APP); }               // iPhone: Safari không cho nhúng, chuyển thẳng sang app
+  else{ var f=document.getElementById('app');f.src=APP;f.style.display='block';document.getElementById('land').style.display='none'; }
+}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=steel87').catch(function(){})}
+})();
+</script>
+</body>
+</html>
