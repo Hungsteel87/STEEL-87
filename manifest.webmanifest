@@ -1,7 +1,7 @@
 {
-  "name": "Kho vật tư",
+  "name": "STEEL 87",
   "short_name": "STEEL 87",
-  "description": "Nhập xuất tồn vật tư",
+  "description": "Nhập xuất tồn kho hàng",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
